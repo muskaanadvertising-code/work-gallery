@@ -10,12 +10,12 @@
     fetch(base + 'gallery.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (all) {
       boxes.forEach(function (box) {
         var want = (box.dataset.service || '').toLowerCase();
-        box.style.cssText += ';display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))';
+        box.style.cssText += ';columns:240px;column-gap:12px';
         all.filter(function (p) { return !want || String(p.service).toLowerCase() === want; }).slice(0, Number(box.dataset.max) || 12).forEach(function (p) {
           if (!/^photos\/[\w-]+\.jpg$/.test(p.file)) return;
           var img = document.createElement('img');
           img.src = base + p.file; img.alt = p.alt || ''; img.loading = 'lazy';
-          img.style.cssText = 'width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block';
+          img.style.cssText = 'width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px;break-inside:avoid';
           box.appendChild(img);
         });
       });
